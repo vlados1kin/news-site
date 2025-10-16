@@ -2,17 +2,21 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using NewsSite.Domain.Interfaces;
+using NewsSite.Persistence.Repositories;
 
 namespace NewsSite.Persistence.Extensions;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddNewsDbContext(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddPersistenceLayer(this IServiceCollection services, IConfiguration configuration)
     {
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         services.AddDbContext<NewsDbContext>(options => options.UseSqlite(connectionString));
         
         services.AddIdentityCore<IdentityUser>().AddEntityFrameworkStores<NewsDbContext>();
+
+        services.AddScoped<INewsRepository, NewsRepository>();
 
         return services;
     }

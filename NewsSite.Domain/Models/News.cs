@@ -1,9 +1,7 @@
 ﻿namespace NewsSite.Domain.Models;
 
-public class News
+public class News : BaseEntity
 {
-    public int Id { get; set; }
-
     public string Title { get; set; } = string.Empty;
     
     public string? ImageUrl { get; set; }
@@ -11,6 +9,4 @@ public class News
     public string Subtitle { get; set; } = string.Empty;
 
     public string Content { get; set; } = string.Empty;
-    
-    public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 }

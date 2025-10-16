@@ -1,5 +1,8 @@
+using NewsSite.Persistence.Extensions;
+
 var builder = WebApplication.CreateBuilder(args);
 
+builder.Services.AddNewsDbContext(builder.Configuration);
 builder.Services.AddControllersWithViews();
 
 var app = builder.Build();

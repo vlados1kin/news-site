@@ -1,31 +1,28 @@
-using System.Diagnostics;
+using MediatR;
+using Microsoft.AspNetCore.Localization;
 using Microsoft.AspNetCore.Mvc;
-using NewsSite.MVC.Models;
+using NewsSite.Application.NewsFeatures.Queries;
 
 namespace NewsSite.MVC.Controllers;
 
-public class HomeController : Controller
+public class HomeController(IMediator mediator) : Controller
 {
-    private readonly ILogger<HomeController> _logger;
-
-    public HomeController(ILogger<HomeController> logger)
+    public async Task<IActionResult> Index()
     {
-        _logger = logger;
+        var latestNews = await mediator.Send(new GetLatestNewsQuery(3, false));
+        
+        return View(latestNews);
     }
-
-    public IActionResult Index()
+    
+    [HttpPost]
+    public IActionResult SetLanguage(string culture, string returnUrl)
     {
-        return View();
-    }
+        Response.Cookies.Append(
+            CookieRequestCultureProvider.DefaultCookieName,
+            CookieRequestCultureProvider.MakeCookieValue(new RequestCulture(culture)),
+            new CookieOptions { Expires = DateTimeOffset.UtcNow.AddYears(1) }
+        );
 
-    public IActionResult Privacy()
-    {
-        return View();
-    }
-
-    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
-    public IActionResult Error()
-    {
-        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
+        return LocalRedirect(returnUrl);
     }
 }

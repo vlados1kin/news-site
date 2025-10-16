@@ -6,6 +6,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsSite.Domain", "NewsSite
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsSite.Persistence", "NewsSite.Persistence\NewsSite.Persistence.csproj", "{DB6DD429-6847-4445-B2DD-816B95DA0299}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NewsSite.Application", "NewsSite.Application\NewsSite.Application.csproj", "{F1316E93-FD4B-4D02-AB42-652D4E3986F3}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{DB6DD429-6847-4445-B2DD-816B95DA0299}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DB6DD429-6847-4445-B2DD-816B95DA0299}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DB6DD429-6847-4445-B2DD-816B95DA0299}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F1316E93-FD4B-4D02-AB42-652D4E3986F3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F1316E93-FD4B-4D02-AB42-652D4E3986F3}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F1316E93-FD4B-4D02-AB42-652D4E3986F3}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F1316E93-FD4B-4D02-AB42-652D4E3986F3}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

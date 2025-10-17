@@ -62,6 +62,15 @@ namespace NewsSite.MVC.Resources.Views.Shared {
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
+        internal static string AllNews {
+            get {
+                return ResourceManager.GetString("AllNews", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
         internal static string CreatingNews {
             get {
                 return ResourceManager.GetString("CreatingNews", resourceCulture);

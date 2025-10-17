@@ -80,6 +80,15 @@ namespace NewsSite.MVC.Resources.Views.Home {
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
+        internal static string Edit {
+            get {
+                return ResourceManager.GetString("Edit", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to .
+        /// </summary>
         internal static string HomePage {
             get {
                 return ResourceManager.GetString("HomePage", resourceCulture);

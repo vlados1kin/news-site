@@ -29,4 +29,7 @@
     <data name="AreYouSureDelete" xml:space="preserve">
         <value>Are you sure?</value>
     </data>
+    <data name="Edit" xml:space="preserve">
+        <value>Edit</value>
+    </data>
 </root>

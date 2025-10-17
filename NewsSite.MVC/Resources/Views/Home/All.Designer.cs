@@ -7,7 +7,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace NewsSite.MVC.Resources.Views.Admin {
+namespace NewsSite.MVC.Resources.Views.Home {
     using System;
     
     
@@ -21,14 +21,14 @@ namespace NewsSite.MVC.Resources.Views.Admin {
     [global::System.CodeDom.Compiler.GeneratedCodeAttribute("System.Resources.Tools.StronglyTypedResourceBuilder", "4.0.0.0")]
     [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
     [global::System.Runtime.CompilerServices.CompilerGeneratedAttribute()]
-    internal class Create {
+    internal class All {
         
         private static global::System.Resources.ResourceManager resourceMan;
         
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal Create() {
+        internal All() {
         }
         
         /// <summary>
@@ -38,7 +38,7 @@ namespace NewsSite.MVC.Resources.Views.Admin {
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("NewsSite.MVC.Resources.Views.Admin.Create", typeof(Create).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("NewsSite.MVC.Resources.Views.Home.All", typeof(All).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
@@ -62,63 +62,54 @@ namespace NewsSite.MVC.Resources.Views.Admin {
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
-        internal static string BackToList {
+        internal static string AllNews {
             get {
-                return ResourceManager.GetString("BackToList", resourceCulture);
+                return ResourceManager.GetString("AllNews", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
-        internal static string CreateNews {
+        internal static string AreYouSureDelete {
             get {
-                return ResourceManager.GetString("CreateNews", resourceCulture);
+                return ResourceManager.GetString("AreYouSureDelete", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
-        internal static string CreatingNews {
+        internal static string Delete {
             get {
-                return ResourceManager.GetString("CreatingNews", resourceCulture);
+                return ResourceManager.GetString("Delete", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
-        internal static string Image {
+        internal static string HomePage {
             get {
-                return ResourceManager.GetString("Image", resourceCulture);
+                return ResourceManager.GetString("HomePage", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
-        internal static string Subtitle {
+        internal static string NoNewsYet {
             get {
-                return ResourceManager.GetString("Subtitle", resourceCulture);
+                return ResourceManager.GetString("NoNewsYet", resourceCulture);
             }
         }
         
         /// <summary>
         ///   Looks up a localized string similar to .
         /// </summary>
-        internal static string Text {
+        internal static string ReadMore {
             get {
-                return ResourceManager.GetString("Text", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   Looks up a localized string similar to .
-        /// </summary>
-        internal static string Title {
-            get {
-                return ResourceManager.GetString("Title", resourceCulture);
+                return ResourceManager.GetString("ReadMore", resourceCulture);
             }
         }
     }

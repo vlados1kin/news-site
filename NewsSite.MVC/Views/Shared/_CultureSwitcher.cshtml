@@ -1,0 +1,18 @@
+﻿@using System.Globalization
+@using NewsSite.Application.Helpers
+
+@{
+    var currentCulture = CultureInfo.CurrentUICulture.Name;
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+
+    var otherCulture = currentCulture.Equals(Language.Russian.Code, StringComparison.OrdinalIgnoreCase) ? Language.English.Code : Language.Russian.Code;
+    var otherCultureText = otherCulture == Language.English.Code ? Language.English.Name : Language.Russian.Name;
+}
+
+<form asp-controller="Home" asp-action="SetLanguage" method="post" class="d-inline">
+    <input type="hidden" name="culture" value="@otherCulture" />
+    <input type="hidden" name="returnUrl" value="@returnUrl" />
+    <button type="submit" class="btn btn-outline-primary nav-link">
+        @otherCultureText
+    </button>
+</form>

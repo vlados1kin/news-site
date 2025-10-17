@@ -1,6 +1,8 @@
-﻿@using Microsoft.AspNetCore.Mvc.Localization
+﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Mvc.Localization
 @model IEnumerable<NewsDto>
 @inject IViewLocalizer ViewLocalizer
+@inject SignInManager<IdentityUser> SignInManager
 
 @{
     ViewData["Title"] = ViewLocalizer["HomePage"];
@@ -21,26 +23,54 @@
         {
             <div class="col-md-4 mb-3">
                 <div class="card h-100">
-                    <img src="@(news.ImageUrl ?? "/images/placeholder.png")" class="img-fluid card-img-top" alt="@news.Title">
+                    <img src="@(news.ImageUrl ?? "/images/placeholder.png")"
+                         class="img-fluid card-img-top fixed-image"
+                         alt="@news.Title"/>
+
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title">@news.Title</h5>
                         <p class="card-text">@news.Subtitle</p>
 
-                        <div class="mt-auto d-flex gap-2">
-                            <a href="@Url.Action("Details", "News", new { id = news.Id })" class="btn btn-primary">
+                        <div class="mt-auto">
+                            <a href="@Url.Action("Details", "News", new { id = news.Id })"
+                               class="btn btn-primary w-100">
                                 @ViewLocalizer["ReadMore"]
                             </a>
+                            
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                <div class="d-flex gap-2 mt-2">
+                                    <a href="@Url.Action("Edit", "News", new { id = news.Id })"
+                                       class="btn btn-warning flex-fill">
+                                        @ViewLocalizer["Edit"]
+                                    </a>
 
-                            <form asp-controller="Admin" asp-action="Delete" asp-route-id="@news.Id" method="post">
-                                <button type="submit" class="btn btn-danger" onclick="return confirm('@ViewLocalizer["AreYouSureDelete"]');">
-                                    @ViewLocalizer["Delete"]
-                                </button>
-                            </form>
+                                    <form asp-controller="News"
+                                          asp-action="Delete"
+                                          asp-route-id="@news.Id"
+                                          method="post"
+                                          class="flex-fill m-0">
+                                        <button type="submit"
+                                                class="btn btn-danger w-100"
+                                                onclick="return confirm('@ViewLocalizer["AreYouSureDelete"]');">
+                                            @ViewLocalizer["Delete"]
+                                        </button>
+                                    </form>
+                                </div>
+                            }
                         </div>
-                        
                     </div>
                 </div>
             </div>
         }
     }
 </div>
+
+<style>
+    .fixed-image {
+        height: 400px;
+        object-fit: cover;
+        object-position: center;
+        width: 100%;
+    }
+</style>

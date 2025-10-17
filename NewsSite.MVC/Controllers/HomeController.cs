@@ -13,6 +13,13 @@ public class HomeController(IMediator mediator) : Controller
         
         return View(latestNews);
     }
+
+    public async Task<IActionResult> All()
+    {
+        var news = await mediator.Send(new GetAllNewsQuery(false));
+
+        return View(news);
+    }
     
     [HttpPost]
     public IActionResult SetLanguage(string culture, string returnUrl)

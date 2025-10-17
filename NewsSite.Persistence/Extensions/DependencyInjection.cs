@@ -14,7 +14,15 @@ public static class DependencyInjection
         var connectionString = configuration.GetConnectionString("DefaultConnection");
         services.AddDbContext<NewsDbContext>(options => options.UseSqlite(connectionString));
         
-        services.AddIdentityCore<IdentityUser>().AddEntityFrameworkStores<NewsDbContext>();
+        services.AddIdentity<IdentityUser, IdentityRole>()
+            .AddEntityFrameworkStores<NewsDbContext>()
+            .AddDefaultTokenProviders();
+        
+        services.ConfigureApplicationCookie(options =>
+        {
+            options.LoginPath = "/Account/Login";
+            options.LogoutPath = "/Account/Logout";
+        });
 
         services.AddScoped<INewsRepository, NewsRepository>();
 

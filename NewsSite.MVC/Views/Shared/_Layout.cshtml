@@ -1,5 +1,7 @@
-﻿@using Microsoft.AspNetCore.Mvc.Localization
+﻿@using Microsoft.AspNetCore.Identity
+@using Microsoft.AspNetCore.Mvc.Localization
 @inject IViewLocalizer ViewLocalizer
+@inject SignInManager<IdentityUser> SignInManager
 
 <!DOCTYPE html>
 <html lang="en">
@@ -19,15 +21,26 @@
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 <ul class="navbar-nav flex-grow-1">
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">@ViewLocalizer["Home"]</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Home"
+                           asp-action="Index">@ViewLocalizer["Home"]</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link text-dark" asp-area="" asp-controller="Admin" asp-action="Create">@ViewLocalizer["CreatingNews"]</a>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Home"
+                           asp-action="All">@ViewLocalizer["AllNews"]</a>
                     </li>
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="News"
+                               asp-action="Create">@ViewLocalizer["CreatingNews"]</a>
+                        </li>
+                    }
                 </ul>
-                
-                <div class="navbar-nav ms-auto">
-                    <partial name="_CultureSwitcher" />
+
+                <div class="navbar-nav ms-auto d-flex align-items-center gap-2">
+                    <partial name="_CultureSwitcher"/>
+
+                    <partial name="_LoginPartial"/>
                 </div>
             </div>
         </div>
@@ -39,11 +52,6 @@
     </main>
 </div>
 
-@* <footer class="border-top footer text-muted"> *@
-@*     <div class="container"> *@
-@*         &copy; 2025 - NewsSite.MVC - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a> *@
-@*     </div> *@
-@* </footer> *@
 <script src="~/lib/jquery/dist/jquery.min.js"></script>
 <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
 <script src="~/js/site.js" asp-append-version="true"></script>

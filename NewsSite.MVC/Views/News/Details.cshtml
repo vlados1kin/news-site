@@ -1,0 +1,31 @@
+﻿@using Microsoft.AspNetCore.Mvc.Localization
+@model NewsDto
+@inject IViewLocalizer ViewLocalizer
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="row">
+    <div class="col-md-3">
+        <img src="@(Model.ImageUrl ?? "/images/placeholder.png")" alt="@Model.Title" class="img-fluid rounded fixed-image" />
+    </div>
+
+    <div class="col-md-9">
+        <article>
+            <h1 class="display-4">@Model.Title</h1>
+            <h3 class="text-muted">@Model.Subtitle</h3>
+            <p class="lead">
+                @ViewLocalizer["PublishedOn"]: @Model.CreatedAt.ToLongDateString()
+            </p>
+            <hr />
+            <div class="news-content">
+                @Html.Raw(Model.Content)
+            </div>
+        </article>
+    </div>
+</div>
+
+<div class="mt-5">
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">@ViewLocalizer["BackToMainPage"]</a>
+</div>

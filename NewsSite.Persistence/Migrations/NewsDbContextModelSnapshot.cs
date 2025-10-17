@@ -236,6 +236,44 @@ namespace NewsSite.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("News");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Content = "В нашем городе открылась новая библиотека, оснащённая современными цифровыми ресурсами и уютными зонами для чтения.",
+                            CreatedAt = new DateTime(2025, 10, 17, 11, 8, 30, 929, DateTimeKind.Utc).AddTicks(6015),
+                            ImageUrl = "/images/news/library.png",
+                            Subtitle = "Открытие городской библиотеки с современными технологиями",
+                            Title = "Новая библиотека открыта в городе"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Content = "Сегодня состоялся городской турнир по шахматам среди школьников. Победители получат ценные призы и грамоты.",
+                            CreatedAt = new DateTime(2025, 10, 17, 11, 8, 30, 929, DateTimeKind.Utc).AddTicks(6181),
+                            ImageUrl = "/images/news/chess.png",
+                            Subtitle = "Лучшие школьники встретились на шахматной арене",
+                            Title = "Турнир по шахматам среди школьников"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Content = "В субботу в городском парке состоится концерт классической музыки. Вход свободный для всех жителей города.",
+                            CreatedAt = new DateTime(2025, 10, 17, 11, 8, 30, 929, DateTimeKind.Utc).AddTicks(6183),
+                            ImageUrl = "/images/news/song.png",
+                            Subtitle = "Насладитесь вечерним концертом под открытым небом",
+                            Title = "Концерт классической музыки в парке"
+                        },
+                        new
+                        {
+                            Id = 4,
+                            Content = "В нашем районе открылся новый спортивный комплекс. Жители смогут посещать тренировки, бассейн и групповые занятия.",
+                            CreatedAt = new DateTime(2025, 10, 17, 11, 8, 30, 929, DateTimeKind.Utc).AddTicks(6185),
+                            ImageUrl = "/images/news/sport.png",
+                            Subtitle = "Спортзал, бассейн и футбольные поля для всех желающих",
+                            Title = "Открытие нового спортивного комплекса"
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

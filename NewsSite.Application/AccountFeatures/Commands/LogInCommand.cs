@@ -1,6 +1,5 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Identity;
-using NewsSite.Domain.Exceptions;
 
 namespace NewsSite.Application.AccountFeatures.Commands;
 
